@@ -22,17 +22,28 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:#fff;color:#5b524e;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.group{margin-top:26px}
-.group h2{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px;font-size:16px;font-weight:900;letter-spacing:-.03em}
-.group h2 span{font-size:12px;font-weight:800;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:#e3d6ce;box-shadow:0 6px 20px rgba(60,20,20,.06)}
-.head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.name{font-weight:850;font-size:15px;letter-spacing:-.03em;line-height:1.35}
+.group{margin-top:24px}
+.group h2{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px;font-size:13px;font-weight:900;letter-spacing:.06em;color:#9b908a}
+.group h2 span{font-size:12px;font-weight:800;color:#c4b9b3}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:7px 0;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.acc:hover{border-color:#e3d6ce;box-shadow:0 6px 20px rgba(60,20,20,.06)}
+.acc[open]{border-color:#f0c9cf}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 14px 15px 16px;user-select:none}
+summary::-webkit-details-marker{display:none}
+.name{font-weight:850;font-size:15px;letter-spacing:-.03em}
+.cnt{font-size:11px;font-weight:800;color:var(--muted);background:#f6f1ee;border-radius:6px;padding:4px 7px}
+.arr{margin-left:auto;width:28px;height:28px;border-radius:9px;background:#f6f1ee;display:flex;align-items:center;justify-content:center;color:#8a807a;transition:transform .2s,background .2s}
+.acc[open] .arr{transform:rotate(180deg);background:var(--red2);color:var(--red)}
+.rows{border-top:1px solid var(--line);background:#fdfbfa;padding:6px 10px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.info{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cap{flex:none;font-size:11px;font-weight:900;color:var(--red);background:var(--red2);border-radius:6px;padding:4px 7px}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.acts{flex:none;display:flex;gap:6px}
+.acts .btn{padding:8px 12px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tools .btn{padding:9px}
 .btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:10px;font-size:13px;font-weight:850;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:#4a423f;font-family:inherit}
 .btn.go{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.go:hover{background:#000}
@@ -41,7 +52,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans
 footer{text-align:center;color:#b3aaa4;font-size:12px;margin-top:40px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:520px){.top h1{font-size:26px}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.top h1{font-size:26px}.acts .btn{padding:8px 10px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -50,6 +61,7 @@ footer{text-align:center;color:#b3aaa4;font-size:12px;margin-top:40px}
   <div class="bar">
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="기종명 또는 모델명 검색 (예: 플립8, AIP18P)" autocomplete="off"></label>
     <div class="chips" id="chips"></div>
+    <div class="tools"><button class="btn" id="openAll">전체 펼치기</button><button class="btn" id="closeAll">전체 접기</button></div>
   </div>
   <main id="list"></main>
   <div class="empty" id="empty">검색 결과가 없습니다.</div>
@@ -117,17 +129,20 @@ function render(){
   list.innerHTML=DATA.filter(d=>cat==='전체'||d.g===cat).map(d=>{
     const its=d.items.filter(i=>!k||(i[0]+i[1]+i[2]).toLowerCase().replace(/\s+/g,'').includes(k));
     if(!its.length)return'';n+=its.length;
-    return`<section class="group"><h2>${esc(d.g)}<span>${its.length}</span></h2><div class="grid">${its.map(([nm,cap,code,id])=>`<div class="card"><div class="head"><div><div class="name">${esc(nm)}</div><div class="code">${esc(code)}</div></div>${cap?`<span class="cap">${esc(cap)}</span>`:''}</div><div class="acts"><a class="btn go" href="${U(id)}" target="_blank" rel="noopener">접수 열기</a><button class="btn cp" data-u="${U(id)}">링크 복사</button></div></div>`).join('')}</div></section>`;
+    const models=[];its.forEach(i=>{let m=models.find(x=>x.nm===i[0]);if(!m)models.push(m={nm:i[0],rows:[]});m.rows.push(i)});
+    return`<section class="group"><h2>${esc(d.g)}<span>${its.length}</span></h2>${models.map(m=>`<details class="acc"${k?' open':''}><summary><span class="name">${esc(m.nm)}</span>${m.rows.length>1?`<span class="cnt">${m.rows.length}개</span>`:''}<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rows">${m.rows.map(([nm,cap,code,id])=>`<div class="row"><div class="info">${cap?`<span class="cap">${esc(cap)}</span>`:''}<span class="code">${esc(code)}</span></div><div class="acts"><a class="btn go" href="${U(id)}" target="_blank" rel="noopener">접수 열기</a><button class="btn cp" data-u="${U(id)}">복사</button></div></div>`).join('')}</div></details>`).join('')}</section>`;
   }).join('');
   empty.style.display=n?'none':'block';
 }
+$('openAll').onclick=()=>list.querySelectorAll('details').forEach(d=>d.open=true);
+$('closeAll').onclick=()=>list.querySelectorAll('details').forEach(d=>d.open=false);
 chips.innerHTML=['전체',...DATA.map(d=>d.g)].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
 chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()};
 q.oninput=render;
 let tt;
 list.onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;const u=b.dataset.u;
   try{await navigator.clipboard.writeText(u)}catch{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
-  b.classList.add('done');b.textContent='복사됨';setTimeout(()=>{b.classList.remove('done');b.textContent='링크 복사'},1400);
+  b.classList.add('done');b.textContent='복사됨';setTimeout(()=>{b.classList.remove('done');b.textContent='복사'},1400);
   toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1400)};
 render();
 </script>
