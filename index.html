@@ -4,146 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KTD 접수 링크</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#fbf7f4;--card:#fff;--text:#1d1a19;--muted:#857c77;--line:#eee6e0;--red:#e5002b;--red2:#fff0f2;--ink:#2a2422;--green:#0f9d6b}
+:root{--bg:#f8f1f0;--sheet:#fff;--ink:#3a1418;--muted:#7c6164;--line:#ecdcdb;--inst:#cc1230;--inst-d:#a40c25}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
-.top{background:var(--red);color:#fff;padding:28px 18px 70px}
-.top-in{width:min(1040px,100%);margin:auto}
-.tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.14em;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px}
-.top h1{margin:12px 0 4px;font-size:32px;font-weight:900;letter-spacing:-.04em}
-.top p{margin:0;font-size:14px;opacity:.85}
-.wrap{width:min(1040px,100%);margin:-48px auto 0;padding:0 14px 60px}
-.bar{position:sticky;top:0;z-index:10;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(60,20,20,.08);display:flex;flex-direction:column;gap:10px}
-.search{display:flex;align-items:center;gap:8px;background:#f6f1ee;border-radius:11px;padding:0 12px}
-.search svg{flex:none;color:var(--muted)}
-.search input{flex:1;border:0;background:transparent;font-size:15px;padding:12px 0;outline:none;color:var(--text);font-family:inherit}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:#fff;color:#5b524e;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.group{margin-top:24px}
-.group h2{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px;font-size:13px;font-weight:900;letter-spacing:.06em;color:#9b908a}
-.group h2 span{font-size:12px;font-weight:800;color:#c4b9b3}
-.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:7px 0;overflow:hidden;transition:border-color .15s,box-shadow .15s}
-.acc:hover{border-color:#e3d6ce;box-shadow:0 6px 20px rgba(60,20,20,.06)}
-.acc[open]{border-color:#f0c9cf}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 14px 15px 16px;user-select:none}
-summary::-webkit-details-marker{display:none}
-.name{font-weight:850;font-size:15px;letter-spacing:-.03em}
-.cnt{font-size:11px;font-weight:800;color:var(--muted);background:#f6f1ee;border-radius:6px;padding:4px 7px}
-.arr{margin-left:auto;width:28px;height:28px;border-radius:9px;background:#f6f1ee;display:flex;align-items:center;justify-content:center;color:#8a807a;transition:transform .2s,background .2s}
-.acc[open] .arr{transform:rotate(180deg);background:var(--red2);color:var(--red)}
-.rows{border-top:1px solid var(--line);background:#fdfbfa;padding:6px 10px}
-.row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line)}
-.row:last-child{border-bottom:0}
-.info{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cap{flex:none;font-size:11px;font-weight:900;color:var(--red);background:var(--red2);border-radius:6px;padding:4px 7px}
-.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
-.acts{flex:none;display:flex;gap:6px}
-.acts .btn{padding:8px 12px}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.tools .btn{padding:9px}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:10px;font-size:13px;font-weight:850;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:#4a423f;font-family:inherit}
-.btn.go{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn.go:hover{background:#000}
-.btn.done{background:var(--green);border-color:var(--green);color:#fff}
-.empty{display:none;text-align:center;color:var(--muted);padding:50px 0;font-weight:700}
-footer{text-align:center;color:#b3aaa4;font-size:12px;margin-top:40px}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.2s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:520px){.top h1{font-size:26px}.acts .btn{padding:8px 10px;font-size:12px}}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2f7df6;outline-offset:2px}
+.in{width:min(1000px,100%);margin:auto;padding:0 20px}
+header{padding:36px 0 18px}
+h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+header p{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.find{display:flex;gap:10px}
+#q{flex:1;min-width:0;height:46px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;padding:0 14px;font-size:16px}
+#q::placeholder{color:#6d807b}
+.pay{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.pay button{border:0;background:none;padding:0 16px;font-size:14px;font-weight:700;cursor:pointer}
+.pay button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pay button:focus-visible{outline-offset:-4px}
+nav{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--ink);font-size:14px;font-weight:650;text-decoration:none;padding:6px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+section{margin-top:34px}
+h2{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:-.025em}
+.sheet{background:var(--sheet);border-radius:12px;overflow:hidden}
+.model{display:grid;grid-template-columns:220px 1fr;padding:8px 20px}
+.model+.model{border-top:1px solid var(--line)}
+h3{margin:0;padding:16px 12px 0 0;font-size:16px;font-weight:750;letter-spacing:-.02em}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:16px;align-items:center;padding:7px 0}
+.line+.line{border-top:1px dashed var(--line)}
+.cap{font-size:15px;font-weight:700}
+.code{display:block;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere;margin-top:1px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.key{display:flex;height:42px;border-radius:8px;overflow:hidden;background:#dfe9e5}
+.key.one{grid-column:1/-1;background:var(--inst);color:#fff}
+.key a{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:750;text-decoration:none;color:inherit}
+.key button{flex:none;width:72px;padding:0;white-space:nowrap;border:0;border-left:1px solid rgba(255,255,255,.28);background:none;font-size:13px;font-weight:650;cursor:pointer}
+.key a:hover,.key button:hover{background:#cfddd8}
+.key a:focus-visible,.key button:focus-visible{outline-color:#fff;outline-offset:-4px}
+.key.one button{border-color:rgba(255,255,255,.28)}
+.key.one a:hover,.key.one button:hover{background:var(--inst-d)}
+.none{margin:44px 0;color:var(--muted)}
+.end{height:72px}
+#toast{position:fixed;left:50%;bottom:24px;max-width:calc(100% - 32px);transform:translate(-50%,16px);background:var(--ink);color:#fff;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:650;opacity:0;pointer-events:none;transition:.18s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+.in{padding:0 14px}header{padding:26px 0 14px}h1{font-size:29px}
+.pay button{padding:0 11px}
+.model{display:block;padding:12px 14px 8px}h3{padding:0 0 2px}
+.line{grid-template-columns:1fr;gap:7px;padding:9px 0}
+.top{display:flex;align-items:baseline;gap:8px}.code{margin:0}
+.key{height:46px}
+}
+.ad{margin-top:18px}
+.ad a{display:flex;align-items:center;gap:12px;background:#3617ce;color:#fff;border-radius:12px;padding:12px 14px;text-decoration:none}
+.ad img{flex:none;border-radius:11px;background:#fff}
+.adt{flex:1;min-width:0;line-height:1.4}
+.adt b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.ads{display:block;font-size:13px;color:#e3defb}
+.more{display:none}
+.adb{flex:none;background:#fff;color:#3617ce;border-radius:8px;padding:10px 12px;font-size:13px;font-weight:750;white-space:nowrap}
+.ad a:hover .adb{background:#e8e4fd}
+@media(min-width:1120px){
+.in{max-width:1256px;width:100%}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:24px;align-items:start}
+.body main{grid-column:1;grid-row:1}
+.ad{grid-column:2;grid-row:1;position:sticky;top:122px;margin-top:69px}
+.ad a{display:block;padding:20px}
+.adt{display:block;margin:14px 0 18px}
+.adt b{font-size:19px;margin-bottom:6px}
+.ads{font-size:14px;line-height:1.55}
+.more{display:inline}
+.adb{display:block;text-align:center;font-size:15px;padding:12px}
+}
+@media(max-width:760px){.ad{margin-top:14px}.ad img{width:44px;height:44px}.ad a{padding:11px 12px;gap:10px}.adt b{font-size:15px}.ads{font-size:12.5px}section{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
 </style>
 </head>
 <body>
-<div class="top"><div class="top-in"><span class="tag">KTD ONLINE</span><h1>KTD 접수 링크</h1><p>기종을 검색하거나 분류를 골라 접수 페이지를 여세요.</p></div></div>
-<div class="wrap">
-  <div class="bar">
-    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="기종명 또는 모델명 검색 (예: 플립8, AIP18P)" autocomplete="off"></label>
-    <div class="chips" id="chips"></div>
-    <div class="tools"><button class="btn" id="openAll">전체 펼치기</button><button class="btn" id="closeAll">전체 접기</button></div>
-  </div>
-  <main id="list"></main>
-  <div class="empty" id="empty">검색 결과가 없습니다.</div>
-  <footer>KTD 링크 모음</footer>
+<header class="in"><h1>KTD 접수 링크</h1><p>버튼을 누르면 접수 페이지가 열립니다. 고객에게 보낼 때는 링크복사를 누르세요.</p></header>
+<div class="bar"><div class="in">
+<div class="find"><input id="q" type="search" aria-label="기종 검색" placeholder="플립8, F776" autocomplete="off"></div>
+<nav id="nav" aria-label="기종 분류"></nav></div></div>
+<div class="in body">
+<aside class="ad" aria-label="요플 안내">
+<a href="https://phone-plan-calc.vercel.app/" target="_blank" rel="noopener">
+<img src="data:image/png;base64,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" alt="" width="52" height="52">
+<span class="adt"><b>요플 요금제 플래너</b><span class="ads">상담 중에 월 납부금을 바로 계산하세요.<span class="more"> 공통지원금과 선택약정을 비교하고 견적까지 보여줄 수 있습니다. SKT, KT, LG U+ 모두 됩니다.</span></span></span>
+<span class="adb">무료로 쓰기</span>
+</a>
+</aside>
+<main id="list"></main>
 </div>
-<div class="toast" id="toast">링크 복사 완료</div>
+<div class="end"></div>
+<div id="toast" role="status"></div>
 <script>
-const U=id=>'https://online.kt.com/index.jsp?prdcID='+id;
+// k: [결제 방식, 모델코드, 접수 URL]
 const DATA=[
-{g:'iPhone 18',items:[
-['아이폰18 프로맥스','1TB','AIP18PM-1T','61ABA601-5976-46B8-B44E-A886A19D0BFD'],
-['아이폰18 프로맥스','512GB','AIP18PM-512','3AE16F83-5203-4B39-9760-C624BC3ACFDA'],
-['아이폰18 프로맥스','256GB','AIP18PM-256','555E50B3-1BE5-4F9B-A444-4C5A4DECAB0A'],
-['아이폰18 프로','1TB','AIP18P-1T','60B90632-064E-454B-B693-CE188EE06DD8'],
-['아이폰18 프로','512GB','AIP18P-512','4FDAABD8-617A-43EA-BDCF-B4DCCB9C0D77'],
-['아이폰18 프로','256GB','AIP18P-256','8D4398A5-041D-4B6F-8FE6-5B56C7171386'],
-['아이폰18 듀오','1TB','AIPD-1T','10FA56A9-026D-45CF-8134-927CB79717F9'],
-['아이폰18 듀오','512GB','AIPD-512','E471CF12-B6FF-41C4-AB26-E3F5772E35E2'],
-['아이폰18 듀오','256GB','AIPD-256','B868B352-B6EB-44DE-9870-271CBDC33D91']]},
-{g:'iPhone 17',items:[
-['아이폰17 프로맥스','512GB','AIP17PM-512','91559A83-8A1D-4BE1-8976-B764A5CBF40D'],
-['아이폰17 프로맥스','256GB','AIP17PM-256','C24DD5F7-CB4D-4844-9E1C-E243F8F65EFA'],
-['아이폰17 프로','512GB','AIP17P-512','D0E577DE-358B-4852-908E-03853921F835'],
-['아이폰17 프로','256GB','AIP17P-256','2E6CAEF3-8051-4B81-A778-0CD8B4DFE726'],
-['아이폰17 NEW','512GB','AIP17-512-NEW','15612F97-2044-4E4C-8164-CC6040B226DF'],
-['아이폰17 NEW','256GB','AIP17-256-NEW','6210A0E9-B485-4834-A455-1D3BC28B0778'],
-['아이폰17e','512GB','AIP17E-512','B0A33047-25A1-4081-A61C-F74EEFD1D512'],
-['아이폰17e','256GB','AIP17E-256','A8492CB3-D559-428B-85D8-D0006389C720'],
-['아이폰17 에어','1TB','AIPA-1T','0C91907F-FE72-48D7-A87E-376BCF2079D7'],
-['아이폰17 에어','512GB','AIPA-512','76A0119B-388A-4492-9630-1F980FB8DE20'],
-['아이폰17 에어','256GB','AIPA-256','91BF5F38-F4EB-4BFD-9F6B-F7BC4FB474DF']]},
-{g:'Galaxy S26',items:[
-['갤럭시S26 울트라','512GB','SM-S948NK512','A58896DA-630C-4A22-8DDB-62ACC4DE2CBE'],
-['갤럭시S26 울트라','256GB','SM-S948NK','BD7C653B-035F-4279-8FBA-5D38BEEFE22B'],
-['갤럭시S26 플러스','512GB','SM-S947NK512','4E0352C5-BB64-442E-9A2E-D267715AE5E4'],
-['갤럭시S26 플러스','256GB','SM-S947NK','CF9725EC-3E4B-486B-BFF2-EAA3FC933C1C'],
-['갤럭시S26','512GB','SM-S942NK512','91F0E1CC-EC8B-46FD-AF81-DF00466697F7'],
-['갤럭시S26','256GB','SM-S942NK','20A5811C-E5AC-4F2A-A314-BEF7000ADD8D'],
-['갤럭시S26 FE','','SM-S741NK','A63DDBC8-ED5E-4FB8-9192-ADDA20EF5FD2']]},
-{g:'Galaxy Z',items:[
-['갤럭시Z 폴드8 울트라','512GB','SM-F976NK512','63E046D2-A892-4518-AD41-A16E00A8FF1E'],
-['갤럭시Z 폴드8 울트라','256GB','SM-F976NK','AD560067-A0BA-4B70-B324-0A6C47C31A99'],
-['갤럭시Z 폴드8 와이드','512GB','SM-F971NK512','AE4136D7-529A-41D8-8CB3-D53A0F94DDE1'],
-['갤럭시Z 폴드8 와이드','256GB','SM-F971NK','981D0DD2-DBB1-462E-996F-3F7E38C0C5AE'],
-['갤럭시Z 플립8','512GB','SM-F776NK512','3591CE3F-98C2-4BF8-9F67-C34F0C6A6BC8'],
-['갤럭시Z 플립8','256GB','SM-F776NK','3A4BD8EB-B665-4533-84AD-F6EC1976EE94'],
-['갤럭시Z 플립7','512GB','SM-F766NK512','DB2836F6-1F70-423E-B08C-E89E580DF69D'],
-['갤럭시Z 플립7 FE','','SM-F761NK','7A6CEF48-4686-47A6-B889-FF159CEA86B9']]},
-{g:'Galaxy A · 점프 · 키즈',items:[
-['갤럭시A37','','SM-A376NK','E146CB46-43B3-4E06-811F-1DFD804761C3'],
-['갤럭시A17','','SM-A175NK','E7015EB6-AA9C-439C-B233-490B7D1478A3'],
-['갤럭시 점프5','','SM-A276NK','E0319B29-1AF0-4101-860F-2A4C9ACB5967'],
-['갤럭시 점프4','','SM-M366K','8503C2B3-04D9-4F4A-B9AA-97251A05A25C'],
-['폼폼푸린 키즈폰','','SM-A175NK-KP','98CC51D9-8A12-409D-8202-037E78245B70']]},
-{g:'Galaxy Watch',items:[
-['갤럭시워치 울트라2','','SM-L715NK','6766FD6E-AF49-4EBF-B1AF-1249C1B8A147'],
-['갤럭시워치9','44mm','SM-L355NK','B3EA1160-2FC4-4772-B925-AFBACD2B7D67'],
-['갤럭시워치9','40mm','SM-L345NK','9BD3FC0D-CA0B-40A6-A0F3-6F8ABF2280A0']]}
+{"g":"iPhone","m":[
+{"n": "아이폰18 프로맥스", "l": [{"c": "256GB", "k": [["", "AIP18PM-256", "https://online.kt.com/index.jsp?prdcID=555E50B3-1BE5-4F9B-A444-4C5A4DECAB0A"]]}, {"c": "512GB", "k": [["", "AIP18PM-512", "https://online.kt.com/index.jsp?prdcID=3AE16F83-5203-4B39-9760-C624BC3ACFDA"]]}, {"c": "1TB", "k": [["", "AIP18PM-1T", "https://online.kt.com/index.jsp?prdcID=61ABA601-5976-46B8-B44E-A886A19D0BFD"]]}]},
+{"n": "아이폰18 프로", "l": [{"c": "256GB", "k": [["", "AIP18P-256", "https://online.kt.com/index.jsp?prdcID=8D4398A5-041D-4B6F-8FE6-5B56C7171386"]]}, {"c": "512GB", "k": [["", "AIP18P-512", "https://online.kt.com/index.jsp?prdcID=4FDAABD8-617A-43EA-BDCF-B4DCCB9C0D77"]]}, {"c": "1TB", "k": [["", "AIP18P-1T", "https://online.kt.com/index.jsp?prdcID=60B90632-064E-454B-B693-CE188EE06DD8"]]}]},
+{"n": "아이폰18 듀오", "l": [{"c": "256GB", "k": [["", "AIPD-256", "https://online.kt.com/index.jsp?prdcID=B868B352-B6EB-44DE-9870-271CBDC33D91"]]}, {"c": "512GB", "k": [["", "AIPD-512", "https://online.kt.com/index.jsp?prdcID=E471CF12-B6FF-41C4-AB26-E3F5772E35E2"]]}, {"c": "1TB", "k": [["", "AIPD-1T", "https://online.kt.com/index.jsp?prdcID=10FA56A9-026D-45CF-8134-927CB79717F9"]]}]},
+{"n": "아이폰17 프로맥스", "l": [{"c": "256GB", "k": [["", "AIP17PM-256", "https://online.kt.com/index.jsp?prdcID=C24DD5F7-CB4D-4844-9E1C-E243F8F65EFA"]]}, {"c": "512GB", "k": [["", "AIP17PM-512", "https://online.kt.com/index.jsp?prdcID=91559A83-8A1D-4BE1-8976-B764A5CBF40D"]]}]},
+{"n": "아이폰17 프로", "l": [{"c": "256GB", "k": [["", "AIP17P-256", "https://online.kt.com/index.jsp?prdcID=2E6CAEF3-8051-4B81-A778-0CD8B4DFE726"]]}, {"c": "512GB", "k": [["", "AIP17P-512", "https://online.kt.com/index.jsp?prdcID=D0E577DE-358B-4852-908E-03853921F835"]]}]},
+{"n": "아이폰17e", "l": [{"c": "256GB", "k": [["", "AIP17E-256", "https://online.kt.com/index.jsp?prdcID=A8492CB3-D559-428B-85D8-D0006389C720"]]}, {"c": "512GB", "k": [["", "AIP17E-512", "https://online.kt.com/index.jsp?prdcID=B0A33047-25A1-4081-A61C-F74EEFD1D512"]]}]},
+{"n": "아이폰17", "l": [{"c": "256GB NEW", "k": [["", "AIP17-256-NEW", "https://online.kt.com/index.jsp?prdcID=6210A0E9-B485-4834-A455-1D3BC28B0778"]]}, {"c": "512GB NEW", "k": [["", "AIP17-512-NEW", "https://online.kt.com/index.jsp?prdcID=15612F97-2044-4E4C-8164-CC6040B226DF"]]}]},
+{"n": "아이폰 에어", "l": [{"c": "256GB", "k": [["", "AIPA-256", "https://online.kt.com/index.jsp?prdcID=91BF5F38-F4EB-4BFD-9F6B-F7BC4FB474DF"]]}, {"c": "512GB", "k": [["", "AIPA-512", "https://online.kt.com/index.jsp?prdcID=76A0119B-388A-4492-9630-1F980FB8DE20"]]}, {"c": "1TB", "k": [["", "AIPA-1T", "https://online.kt.com/index.jsp?prdcID=0C91907F-FE72-48D7-A87E-376BCF2079D7"]]}]}]},
+{"g":"Galaxy S","m":[
+{"n": "갤럭시 S26 울트라", "l": [{"c": "256GB", "k": [["", "SM-S948NK", "https://online.kt.com/index.jsp?prdcID=BD7C653B-035F-4279-8FBA-5D38BEEFE22B"]]}, {"c": "512GB", "k": [["", "SM-S948NK512", "https://online.kt.com/index.jsp?prdcID=A58896DA-630C-4A22-8DDB-62ACC4DE2CBE"]]}]},
+{"n": "갤럭시 S26 플러스", "l": [{"c": "256GB", "k": [["", "SM-S947NK", "https://online.kt.com/index.jsp?prdcID=CF9725EC-3E4B-486B-BFF2-EAA3FC933C1C"]]}, {"c": "512GB", "k": [["", "SM-S947NK512", "https://online.kt.com/index.jsp?prdcID=4E0352C5-BB64-442E-9A2E-D267715AE5E4"]]}]},
+{"n": "갤럭시 S26", "l": [{"c": "256GB", "k": [["", "SM-S942NK", "https://online.kt.com/index.jsp?prdcID=20A5811C-E5AC-4F2A-A314-BEF7000ADD8D"]]}, {"c": "512GB", "k": [["", "SM-S942NK512", "https://online.kt.com/index.jsp?prdcID=91F0E1CC-EC8B-46FD-AF81-DF00466697F7"]]}]},
+{"n": "갤럭시 S26 FE", "l": [{"c": "", "k": [["", "SM-S741NK", "https://online.kt.com/index.jsp?prdcID=A63DDBC8-ED5E-4FB8-9192-ADDA20EF5FD2"]]}]}]},
+{"g":"Galaxy Z","m":[
+{"n": "갤럭시 Z 폴드8 울트라", "l": [{"c": "256GB", "k": [["", "SM-F976NK", "https://online.kt.com/index.jsp?prdcID=AD560067-A0BA-4B70-B324-0A6C47C31A99"]]}, {"c": "512GB", "k": [["", "SM-F976NK512", "https://online.kt.com/index.jsp?prdcID=63E046D2-A892-4518-AD41-A16E00A8FF1E"]]}]},
+{"n": "갤럭시 Z 폴드8 와이드", "l": [{"c": "256GB", "k": [["", "SM-F971NK", "https://online.kt.com/index.jsp?prdcID=981D0DD2-DBB1-462E-996F-3F7E38C0C5AE"]]}, {"c": "512GB", "k": [["", "SM-F971NK512", "https://online.kt.com/index.jsp?prdcID=AE4136D7-529A-41D8-8CB3-D53A0F94DDE1"]]}]},
+{"n": "갤럭시 Z 플립8", "l": [{"c": "256GB", "k": [["", "SM-F776NK", "https://online.kt.com/index.jsp?prdcID=3A4BD8EB-B665-4533-84AD-F6EC1976EE94"]]}, {"c": "512GB", "k": [["", "SM-F776NK512", "https://online.kt.com/index.jsp?prdcID=3591CE3F-98C2-4BF8-9F67-C34F0C6A6BC8"]]}]},
+{"n": "갤럭시 Z 플립7", "l": [{"c": "512GB", "k": [["", "SM-F766NK512", "https://online.kt.com/index.jsp?prdcID=DB2836F6-1F70-423E-B08C-E89E580DF69D"]]}]},
+{"n": "갤럭시 Z 플립7 FE", "l": [{"c": "", "k": [["", "SM-F761NK", "https://online.kt.com/index.jsp?prdcID=7A6CEF48-4686-47A6-B889-FF159CEA86B9"]]}]}]},
+{"g":"Galaxy A, 점프","m":[
+{"n": "갤럭시 A37", "l": [{"c": "", "k": [["", "SM-A376NK", "https://online.kt.com/index.jsp?prdcID=E146CB46-43B3-4E06-811F-1DFD804761C3"]]}]},
+{"n": "갤럭시 A17", "l": [{"c": "", "k": [["", "SM-A175NK", "https://online.kt.com/index.jsp?prdcID=E7015EB6-AA9C-439C-B233-490B7D1478A3"]]}]},
+{"n": "폼폼푸린 키즈폰", "l": [{"c": "", "k": [["", "SM-A175NK-KP", "https://online.kt.com/index.jsp?prdcID=98CC51D9-8A12-409D-8202-037E78245B70"]]}]},
+{"n": "갤럭시 점프5", "l": [{"c": "", "k": [["", "SM-A276NK", "https://online.kt.com/index.jsp?prdcID=E0319B29-1AF0-4101-860F-2A4C9ACB5967"]]}]},
+{"n": "갤럭시 점프4", "l": [{"c": "", "k": [["", "SM-M366K", "https://online.kt.com/index.jsp?prdcID=8503C2B3-04D9-4F4A-B9AA-97251A05A25C"]]}]}]},
+{"g":"워치","m":[
+{"n": "갤럭시 워치 울트라2", "l": [{"c": "", "k": [["", "SM-L715NK", "https://online.kt.com/index.jsp?prdcID=6766FD6E-AF49-4EBF-B1AF-1249C1B8A147"]]}]},
+{"n": "갤럭시 워치9", "l": [{"c": "40mm", "k": [["", "SM-L345NK", "https://online.kt.com/index.jsp?prdcID=9BD3FC0D-CA0B-40A6-A0F3-6F8ABF2280A0"]]}, {"c": "44mm", "k": [["", "SM-L355NK", "https://online.kt.com/index.jsp?prdcID=B3EA1160-2FC4-4772-B925-AFBACD2B7D67"]]}]}]}
 ];
-const $=id=>document.getElementById(id),list=$('list'),chips=$('chips'),q=$('q'),empty=$('empty'),toast=$('toast');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
-let cat='전체';
-function render(){
-  const k=q.value.trim().toLowerCase().replace(/\s+/g,'');let n=0;
-  list.innerHTML=DATA.filter(d=>cat==='전체'||d.g===cat).map(d=>{
-    const its=d.items.filter(i=>!k||(i[0]+i[1]+i[2]).toLowerCase().replace(/\s+/g,'').includes(k));
-    if(!its.length)return'';n+=its.length;
-    const models=[];its.forEach(i=>{let m=models.find(x=>x.nm===i[0]);if(!m)models.push(m={nm:i[0],rows:[]});m.rows.push(i)});
-    return`<section class="group"><h2>${esc(d.g)}<span>${its.length}</span></h2>${models.map(m=>`<details class="acc"${k?' open':''}><summary><span class="name">${esc(m.nm)}</span>${m.rows.length>1?`<span class="cnt">${m.rows.length}개</span>`:''}<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rows">${m.rows.map(([nm,cap,code,id])=>`<div class="row"><div class="info">${cap?`<span class="cap">${esc(cap)}</span>`:''}<span class="code">${esc(code)}</span></div><div class="acts"><a class="btn go" href="${U(id)}" target="_blank" rel="noopener">접수 열기</a><button class="btn cp" data-u="${U(id)}">복사</button></div></div>`).join('')}</div></details>`).join('')}</section>`;
-  }).join('');
-  empty.style.display=n?'none':'block';
+const $=i=>document.getElementById(i),q=$('q'),list=$('list'),nav=$('nav'),toast=$('toast');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().replace(/[\s_-]+/g,'');
+let pay='';
+function key([p,code,url]){
+  const cls=p==='할부'?'inst':p==='현금'?'cash':'one';
+  return `<div class="key ${cls}"><a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(code)} 접수 열기">${p?p+'접수':'접수 열기'}</a><button data-u="${esc(url)}" data-c="${esc(code)}" aria-label="${esc(code)} 링크 복사">링크복사</button></div>`;
 }
-$('openAll').onclick=()=>list.querySelectorAll('details').forEach(d=>d.open=true);
-$('closeAll').onclick=()=>list.querySelectorAll('details').forEach(d=>d.open=false);
-chips.innerHTML=['전체',...DATA.map(d=>d.g)].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()};
+function render(){
+  const k=norm(q.value);let nv='',out='';
+  DATA.forEach((d,gi)=>{
+    const ms=d.m.map(m=>{
+      const ls=m.l.map(l=>({c:l.c,k:l.k.filter(x=>(!pay||x[0]===pay)&&(!k||norm(m.n+l.c+x[1]).includes(k)||norm(d.g).includes(k)))})).filter(l=>l.k.length);
+      if(!ls.length)return'';
+      return `<div class="model"><h3>${esc(m.n)}</h3><div>${ls.map(l=>{
+        const codes=[...new Set(l.k.map(x=>x[1].replace(/\((할부|현금)\)/,'')))].join(', ');
+        return `<div class="line"><div class="top">${l.c?`<span class="cap">${esc(l.c)}</span>`:''}<span class="code">${esc(codes)}</span></div><div class="keys">${l.k.map(key).join('')}</div></div>`}).join('')}</div></div>`;
+    }).join('');
+    if(!ms)return;
+    nv+=`<a href="#g${gi}">${esc(d.g)}</a>`;
+    out+=`<section id="g${gi}"><h2>${esc(d.g)}</h2><div class="sheet">${ms}</div></section>`;
+  });
+  nav.innerHTML=nv;
+  list.innerHTML=out||`<p class="none">맞는 기종이 없습니다. 검색어를 줄여 보세요.</p>`;
+}
 q.oninput=render;
-let tt;
-list.onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;const u=b.dataset.u;
-  try{await navigator.clipboard.writeText(u)}catch{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
-  b.classList.add('done');b.textContent='복사됨';setTimeout(()=>{b.classList.remove('done');b.textContent='복사'},1400);
-  toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1400)};
+let t;
+list.onclick=async e=>{const b=e.target.closest('button[data-u]');if(!b)return;let ok=true;
+  try{await navigator.clipboard.writeText(b.dataset.u)}catch{const a=document.createElement('textarea');a.value=b.dataset.u;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}
+  toast.textContent=ok?b.dataset.c+' 링크를 복사했습니다':'복사하지 못했습니다. 접수 버튼을 길게 눌러 링크를 복사하세요';
+  toast.classList.add('on');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('on'),1800)};
 render();
 </script>
 </body>
